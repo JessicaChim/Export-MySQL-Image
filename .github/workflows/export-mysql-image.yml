@@ -1,0 +1,21 @@
+name: Export MySQL Image
+
+on:
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull image
+        run: docker pull --platform linux/amd64 mysql:8.4
+
+      - name: Export image
+        run: docker save mysql:8.4 -o mysql-8.4-amd64.tar
+
+      - name: Upload image
+        uses: actions/upload-artifact@v4
+        with:
+          name: mysql-8.4-amd64
+          path: mysql-8.4-amd64.tar
+          compression-level: 0
